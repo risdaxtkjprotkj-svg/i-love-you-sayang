@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Untuk Ronggo ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#090b18;color:#fff;overflow-y:scroll;scroll-snap-type:y mandatory}
+.sec{height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;text-align:center;scroll-snap-align:start;position:relative}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);padding:25px;border-radius:20px;box-shadow:0 0 20px #ff69b4}
+h1,p{animation:glow 2s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #fff}to{text-shadow:0 0 20px #ff4da6}}
+#bar{position:fixed;right:8px;top:0;width:6px;height:100%;background:#333}
+#fill{width:100%;height:0;background:#ff4da6}
+.star{position:fixed;width:2px;height:2px;background:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-100vh)}to{transform:translateY(100vh)}}
+button{margin-top:15px;padding:10px 20px;border:none;border-radius:30px;background:#ff4da6;color:#fff;font-size:16px;box-shadow:0 0 15px #ff4da6;cursor:pointer}
+#audioBtn{position:fixed;left:10px;bottom:10px;z-index:99}
+</style>
+</head>
+<body>
+
+<div id="bar"><div id="fill"></div></div>
+
+<section class="sec"><div class="card"><h1>❤️ Hai Ronggo</h1><p>Geser ke bawah ya...</p></div></section>
+<section class="sec"><div class="card"><h1>🌹</h1><p>Terima kasih sudah hadir di dalam hidupku dan memberi warna di setiap hari-hari ku.</p></div></section>
+<section class="sec"><div class="card"><h1>💖</h1><p>Senyummu di wajah mu selalu membuat hariku indah,dan selalu membuat ku candu akan senyum manis di pipi mu.</p></div></section>
+<section class="sec"><div class="card"><h1>✨</h1><p>Semoga kita selalu bersama, hari ini besok dan seterus nya sampai maut memisahkan kita berdua.</p></div></section>
+<section class="sec"><div class="card"><h1>🤍</h1><p>Aku akan selalu mendukungmu dan aku siap menjadi obat dalam sakit dan luka yang kamu rasakan atas proses yang kamu lalui.</p></div></section>
+<section class="sec"><div class="card"><h1>💕</h1><p>Terima kasih sudah menjadi dirimu yang begituh sempurna untuk ku yang begituh banyak kurang nya.</p></div></section>
+<section class="sec"><div class="card"><h1>💌</h1><p>Ronggo, Aku Sayang Kamu Selamanya ❤️</p><button onclick="alert('Aku juga selalu sayang Ronggo ❤️')">Aku Sayang Kamu</button></div></section>
+
+<button id="audioBtn">▶️ Play</button>
+<audio id="musik" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const fill=document.getElementById("fill");
+window.onscroll=()=>fill.style.height=(pageYOffset/(document.body.scrollHeight-innerHeight))*100+"%";
+
+for(let i=0;i<80;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ s.style.animationDuration=2+Math.random()*5+"s";
+ document.body.appendChild(s);
+}
+
+let a=document.getElementById("musik"),b=document.getElementById("audioBtn");
+b.onclick=()=>{if(a.paused){a.play();b.innerHTML="⏸ Pause"}else{a.pause();b.innerHTML="▶️ Play"}}
+</script>
+
+</body>
+</html>
